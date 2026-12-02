@@ -1,0 +1,270 @@
+:root {
+  /* Тема тёмная одна-единственная: без color-scheme браузер рисует свои части
+     формы (кольцо фокуса, скроллбары, кнопка «показать пароль») по светлой
+     палитре — на тёмном поле фокус был почти не виден. */
+  color-scheme: dark;
+  --bg: #10131a;
+  --panel: #171c26;
+  --panel-2: #1e2532;
+  --line: #2a3342;
+  --text: #dfe5ee;
+  --muted: #8b97a8;
+  --accent: #6ea8fe;
+  --ok: #4ec98a;
+  --warn: #e0b341;
+  --err: #e2685f;
+  --radius: 10px;
+  font-size: 15px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Шапка в две строки (указание владельца): первой строкой слева «muninn»
+   (на странице задачи — без слогана, он там перегружает), справа на той же
+   строке — юзер и «выйти»; второй строкой слева — бейджи индикаторов.
+   Поэтому колонка, а внутри каждой строки свой flex. */
+header.top {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 14px 22px; border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+header.top .top-row {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+header.top h1 { font-size: 18px; margin: 0; letter-spacing: .06em; }
+header.top .spacer { flex: 1; }
+.badges { display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px; }
+
+main { max-width: 1080px; margin: 0 auto; padding: 22px; }
+
+.panel {
+  background: var(--panel); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 16px 18px; margin-bottom: 18px;
+  /* карточка ничего не должна выпускать за свою рамку */
+  overflow: hidden;
+  min-width: 0;
+}
+.panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em;
+            color: var(--muted); margin: 0 0 12px; }
+
+.badge {
+  display: inline-block; padding: 2px 9px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--panel-2); font-size: 12px;
+}
+.badge.ok { color: var(--ok); border-color: #245c41; }
+.badge.warn { color: var(--warn); border-color: #5c4a1c; }
+.badge.err { color: var(--err); border-color: #5c2925; }
+.badge.muted { color: var(--muted); }
+
+.drop {
+  border: 2px dashed var(--line); border-radius: var(--radius);
+  padding: 26px; text-align: center; color: var(--muted); cursor: pointer;
+}
+.drop.over { border-color: var(--accent); color: var(--text); background: #1a2333; }
+.drop input[type=file] { display: none; }
+
+/* Таблицы. Без table-layout: fixed длинное непереносимое имя файла растягивает
+   таблицу шире карточки, и последние уезжают за рамку (скрин владельца).
+   Поэтому сетка колонок фиксированная, ширины заданы классами .col-*, а текст
+   переносится. На всякий случай таблицы лежат в .table-wrap с горизонтальным
+   скроллом — на очень узких экранах они не должны резаться. */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 14px; }
+th, td {
+  text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line);
+  overflow-wrap: break-word; min-width: 0; vertical-align: top;
+}
+th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; }
+tbody tr:last-child td { border-bottom: none; }
+th:first-child, td:first-child { padding-left: 14px; }
+th:last-child, td:last-child { padding-right: 14px; }
+tr:hover td { background: #1a2130; }
+
+/* Длинное имя встречи или файла режем в две строки с многоточием: UUID в
+   названии раздувал строку таблицы до четырёх строк и ритм строк ломался.
+   Полное имя — в подсказке на hover (атрибут title). */
+.clamp {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; overflow-wrap: anywhere;
+}
+
+/* Список задач. Ширины подобраны так, чтобы nowrap-содержимое (пилюля статуса,
+   «01.12, 14:12», кнопка «удалить») влезало в свою колонку и не расписывало
+   таблицу шире карточки. */
+.col-title { width: 21%; }
+.col-file { width: 18%; overflow-wrap: anywhere; }
+.col-status { width: 16%; }
+.col-progress { width: 15%; }
+.col-duration { width: 9%; }
+.col-created { width: 11%; }
+.col-actions { width: 10%; text-align: right; }
+/* Пилюля статуса и кнопка «удалить» — nowrap, поэтому поля в этих колонках
+   уже обычных: иначе nowrap-содержимое распирает таблицу за карточку. */
+.col-status, .col-actions { padding-left: 6px; padding-right: 6px; }
+.col-actions button { padding: 4px 9px; font-size: 12px; }
+
+/* Таблица спикеров */
+.col-num { width: 16%; }
+.col-name { width: 26%; }
+.col-minutes { width: 15%; }
+.col-turns { width: 15%; }
+.col-f0 { width: 14%; }
+.col-gender { width: 14%; }
+
+.bar { position: relative; height: 7px; width: 100%; max-width: 150px;
+       background: var(--panel-2); border-radius: 4px; overflow: hidden; }
+.bar > span { position: absolute; inset: 0 auto 0 0; background: var(--accent); width: 0; }
+.bar.done > span { background: var(--ok); }
+.bar.failed > span { background: var(--err); }
+
+button {
+  background: var(--panel-2); color: var(--text); border: 1px solid var(--line);
+  border-radius: 8px; padding: 6px 12px; cursor: pointer; font: inherit; font-size: 13px;
+}
+button:hover { border-color: var(--accent); }
+button.primary { background: #24406b; border-color: #35597f; }
+button.danger:hover { border-color: var(--err); color: var(--err); }
+button:disabled { opacity: .45; cursor: default; }
+
+/* Поля ввода. Селектор обязан покрывать ВСЕ текстовые типы: пока он был
+   input[type=text], поле пароля на /login оставался нестилизованным — белое
+   поле, чёрный текст, 2px inset рамка, 0 скруглений (скрин владельца).
+   Поэтому типы перечислены, а не выбраны одним «input»: file/checkbox/button
+   не должны получить текстовый стиль. */
+input:is([type=text], [type=password], [type=email], [type=search],
+         [type=tel], [type=url], [type=number]) {
+  background: var(--panel-2); border: 1px solid var(--line); color: var(--text);
+  border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 14px; width: 100%;
+}
+/* Автозаполнение: Chrome красит залитое поле поверх author background — его
+   UA-правило перебить нельзя. Каноничный приём: inset-тень вместо фона и
+   цвет текста через -webkit-text-fill-color. Иначе сохранённый пароль снова
+   даёт белое пятно на тёмной карточке. */
+input:is([type=text], [type=password], [type=email], [type=search]):-webkit-autofill {
+  -webkit-box-shadow: inset 0 0 0 1000px var(--panel-2);
+  -webkit-text-fill-color: var(--text);
+  caret-color: var(--text);
+  border-color: var(--line);
+}
+input:is([type=text], [type=password], [type=email], [type=search]):-webkit-autofill:focus {
+  border-color: var(--accent);
+}
+input.title { font-size: 18px; background: transparent; border-color: transparent; }
+input.title:hover, input.title:focus { border-color: var(--line); }
+
+textarea, select {
+  background: var(--panel-2); border: 1px solid var(--line); color: var(--text);
+  border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 14px;
+}
+textarea { width: 100%; resize: vertical; margin-top: 8px; }
+.settings-grid {
+  display: grid; grid-template-columns: max-content 1fr; gap: 8px 12px; align-items: center;
+}
+.settings-grid select { min-width: 220px; }
+
+.stages { display: flex; gap: 8px; flex-wrap: wrap; }
+.stage {
+  border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px;
+  background: var(--panel-2); font-size: 13px; display: flex; gap: 8px; align-items: center;
+}
+.stage.done { border-color: #245c41; }
+.stage.running { border-color: var(--accent); }
+.stage.failed { border-color: var(--err); }
+.stage button { padding: 1px 7px; font-size: 11px; }
+
+.turn { padding: 9px 0; border-bottom: 1px solid #222a37; overflow-wrap: anywhere; }
+.turn .who { color: var(--accent); font-weight: 600; }
+.turn .ts { color: var(--muted); font-size: 12px; margin-left: 6px; }
+.error { color: var(--err); white-space: pre-wrap; font-size: 13px; }
+.hint { color: var(--muted); font-size: 13px; }
+
+.md { line-height: 1.6; overflow-wrap: anywhere; }
+.md table { font-size: 13px; }
+.md h1, .md h2, .md h3 { margin: 18px 0 8px; }
+.md h1 { font-size: 20px; } .md h2 { font-size: 17px; } .md h3 { font-size: 15px; }
+.md table { margin: 10px 0; }
+.md code { background: var(--panel-2); padding: 1px 5px; border-radius: 4px; }
+.md blockquote { color: var(--muted); border-left: 3px solid var(--line);
+                 margin: 8px 0; padding: 2px 12px; }
+.md hr { border: 0; border-top: 1px solid var(--line); }
+.md ul, .md ol { padding-left: 22px; }
+
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.right { margin-left: auto; }
+.muted { color: var(--muted); }
+.nowrap { white-space: nowrap; }
+/* Сворачиваемая секция транскрипта: кликабелен весь заголовок, кнопка — для
+   клавиатуры и screen reader (aria-expanded). Состояние живёт в localStorage. */
+.panel-head {
+  display: flex; align-items: center; gap: 10px; cursor: pointer;
+  margin: 0 0 12px; border-radius: 6px;
+}
+.panel-head h2 { margin: 0; }
+.panel-head:hover h2, .panel-head:hover .collapse { color: var(--text); }
+.collapse {
+  background: none; border: 0; padding: 0 2px; line-height: 1; font-size: 13px;
+  color: var(--muted);
+}
+.collapsed-line { margin: -4px 0 0; }
+button:focus-visible, .panel-head:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+
+/* Счётчик спикеров: степпер «− +» и кнопка «авто» над таблицей спикеров. */
+.speaker-controls {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px;
+}
+.speaker-controls button { padding: 2px 10px; font-size: 13px; }
+
+/* Узкий экран (~700px: телефон в горизонтальной ориентации). Второстепенные
+   колонки скрываем целиком — сетка не должна ломаться и скроллиться. */
+.row > span { min-width: 0; }
+/* Длинное имя файла в шапке страницы задачи — переносить, а не растягивать. */
+.meta-file { overflow-wrap: anywhere; }
+
+/* Кто вошёл: «юзер · admin» и кнопка «выйти». margin-left:auto держит их у
+   правого края и когда строка шапки переносится на узком экране — иначе «выйти»
+   после переноса уезжает влево и правый край пустой. */
+.whoami { display: flex; align-items: center; gap: 10px; font-size: 13px; margin-left: auto; }
+.whoami button { padding: 3px 10px; font-size: 12px; }
+
+/* Бейдж «чужая» в списке задач админа — вислово от заголовка, чтобы не
+   распирать колонку. */
+.foreign { margin-left: 6px; }
+
+/* Страница входа: одна карточка по центру, стиль тот же, что у панелей. */
+.login-body { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+.login-wrap { width: min(400px, 92vw); margin: 0 auto; padding: 22px 0; }
+.login-card { padding: 26px 26px 18px; }
+.login-title { font-size: 22px; letter-spacing: .06em; margin: 0 0 2px; }
+.login-card form { display: flex; flex-direction: column; gap: 6px; margin-top: 18px; }
+.login-card label { font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
+                    color: var(--muted); margin-top: 6px; }
+.login-card button { margin-top: 14px; }
+.login-card .hint { margin: 14px 0 0; }
+
+@media (max-width: 760px) {
+  main { padding: 12px; }
+  .panel { padding: 14px 12px; }
+  header.top { padding: 12px 14px; }
+  .col-file, .col-created { display: none; }
+  .col-title { width: 34%; }
+  .col-status { width: 22%; }
+  .col-progress { width: 18%; }
+  .col-duration { width: 10%; }
+  .col-actions { width: 12%; }
+  .badge { font-size: 11px; padding: 2px 7px; }
+  .col-num { width: 22%; }
+  .col-name { width: 22%; }
+  .stages { gap: 6px; }
+}

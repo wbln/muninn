@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>muninn — вход</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-body">
+  <main class="login-wrap">
+    <section class="panel login-card">
+      <h1 class="login-title">muninn</h1>
+      <p class="muted">транскрибация → диаризация → саммари</p>
+      <form id="login-form">
+        <label for="login-username">Имя пользователя</label>
+        <input id="login-username" type="text" autocomplete="username" autofocus required>
+        <label for="login-password">Пароль</label>
+        <input id="login-password" type="password" autocomplete="current-password" required>
+        <div class="error" id="login-error" role="alert"></div>
+        <button class="primary" id="login-submit" type="submit">Войти</button>
+      </form>
+      <p class="hint">Учётные записи заводит администратор — саморегистрации нет.</p>
+    </section>
+  </main>
+  <script src="/static/login.js"></script>
+</body>
+</html>

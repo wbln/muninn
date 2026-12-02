@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>muninn — задача</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-row">
+      <h1>muninn</h1>
+      <a href="/">← все задачи</a>
+      <span class="spacer"></span>
+      <div class="whoami" id="whoami"></div>
+    </div>
+    <div class="top-row">
+      <div class="badges" id="badges"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <input class="title" id="title" type="text" placeholder="Название встречи">
+      <div class="row" id="meta"></div>
+      <textarea id="description" maxlength="500" rows="2"
+                placeholder="Контекст: о чём встреча, кто участвует, на что смотреть в саммари"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button id="save-description">сохранить описание</button>
+        <span class="hint">попадёт в промпт саммари; правка перезапустит только саммари</span>
+      </div>
+      <div class="row" id="actions" style="margin-top:12px"></div>
+      <div class="error" id="error"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Стадии</h2>
+      <div class="stages" id="stages"></div>
+      <div class="hint" id="stages-hint"></div>
+    </section>
+
+    <section class="panel" id="speakers-panel" hidden>
+      <h2>Спикеры</h2>
+      <div id="speakers"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="primary" id="save-names">Сохранить имена</button>
+        <span class="hint">имена подставятся в транскрипт и саммари — они будут перегенерированы</span>
+      </div>
+    </section>
+
+    <section class="panel" id="transcript-panel" hidden>
+      <div class="panel-head" id="transcript-head" title="Свернуть или развернуть транскрипт">
+        <h2><button class="collapse" id="toggle-transcript" type="button"
+                    aria-expanded="true" aria-controls="transcript-body">▾</button>Транскрипт</h2>
+        <span class="hint right nowrap" id="transcript-count"></span>
+      </div>
+      <div class="hint collapsed-line" id="transcript-collapsed" hidden></div>
+      <div id="transcript-body">
+        <div class="row" style="margin-bottom:10px">
+          <a id="download-transcript" class="nowrap" href="#">скачать transcript.md</a>
+        </div>
+        <div id="transcript"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="summary-panel" hidden>
+      <h2>Саммари</h2>
+      <div class="row" style="margin-bottom:10px">
+        <a id="download-summary" class="nowrap" href="#">скачать summary.md</a>
+      </div>
+      <div class="md" id="summary"></div>
+    </section>
+  </main>
+
+  <script src="/static/shared.js"></script>
+  <script src="/static/job.js"></script>
+</body>
+</html>

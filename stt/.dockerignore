@@ -1,0 +1,18 @@
+# Build context hygiene: the image only needs app/ and scripts/.
+Dockerfile
+compose.yaml
+README.md
+smoke.sh
+.git
+.gitignore
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+.env
+testdata/
+*.wav
+*.mp3
+*.log

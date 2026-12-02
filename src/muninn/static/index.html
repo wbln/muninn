@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>muninn — записи встреч</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-row">
+      <h1>muninn</h1>
+      <span class="muted">транскрибация → диаризация → саммари</span>
+      <span class="spacer"></span>
+      <div class="whoami" id="whoami"></div>
+    </div>
+    <div class="top-row">
+      <div class="badges" id="badges"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Загрузить запись</h2>
+      <div class="drop" id="drop">
+        <div>Перетащи сюда файл или нажми, чтобы выбрать</div>
+        <div class="hint">mp4 · m4a · mp3 · wav — всё, что читает ffmpeg</div>
+        <input type="file" id="file" multiple
+               accept=".mp4,.m4a,.mp3,.wav,.mov,.ogg,.opus,.flac,.aac,.webm">
+      </div>
+      <div id="upload-hint" class="hint" style="margin-top:10px"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Задачи</h2>
+      <div id="jobs"></div>
+    </section>
+
+    <section class="panel" id="settings-panel">
+      <h2>Настройки</h2>
+      <div class="settings-grid">
+        <label for="stt-select">Модель STT</label>
+        <select id="stt-select"></select>
+        <label for="summary-select">Модель саммари</label>
+        <select id="summary-select"></select>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="primary" id="save-settings">Сохранить</button>
+        <span class="hint" id="settings-hint"></span>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/shared.js"></script>
+  <script src="/static/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+[console_scripts]
+muninn = muninn.cli:web
+muninn-worker = muninn.cli:worker

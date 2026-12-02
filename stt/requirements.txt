@@ -1,0 +1,6 @@
+# HTTP layer only.  The ASR stack (torch, torchaudio, gigaam and its deps) is
+# installed by the Dockerfile: torch/torchaudio come from the CPU-only wheel
+# index and gigaam comes from GitHub (PyPI v4 pins torchaudio<=2.5.1).
+fastapi==0.165.0
+uvicorn==0.55.0
+python-multipart==0.0.34

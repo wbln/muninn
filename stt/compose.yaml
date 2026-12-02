@@ -1,0 +1,42 @@
+name: gigaam-stt
+
+services:
+  gigaam-stt:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Bump deliberately; see README ("Rebuilds and weight cache").
+        TORCH_VERSION: ${TORCH_VERSION:-2.9.1}
+        GIGAAM_REF: ${GIGAAM_REF:-main}
+        GIGAAM_MODEL_VERSION: ${GIGAAM_MODEL_VERSION:-v4_rnnt}
+    image: gigaam-stt:latest
+    container_name: gigaam-stt
+    restart: unless-stopped
+    init: true
+    ports:
+      - "${GIGAAM_PORT:-8080}:8080"
+    environment:
+      GIGAAM_HEAD: ${GIGAAM_HEAD:-e2e}
+      GIGAAM_THREADS: ${GIGAAM_THREADS:-4}
+      GIGAAM_MAX_CONCURRENCY: ${GIGAAM_MAX_CONCURRENCY:-1}
+      GIGAAM_FR_BATCH_SIZE: ${GIGAAM_FR_BATCH_SIZE:-4}
+      GIGAAM_MAX_UPLOAD_MB: ${GIGAAM_MAX_UPLOAD_MB:-512}
+      GIGAAM_MAX_AUDIO_SECONDS: ${GIGAAM_MAX_AUDIO_SECONDS:-14400}
+      GIGAAM_LOG_LEVEL: ${GIGAAM_LOG_LEVEL:-INFO}
+    # Host has 8 GB RAM: leave plenty for the rest of the box.
+    mem_limit: ${GIGAAM_MEM_LIMIT:-4g}
+    memswap_limit: ${GIGAAM_MEM_LIMIT:-4g}
+    # Cap cores so the service cannot starve the host; empty string means "no cap".
+    cpus: ${GIGAAM_CPUS:-4}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 180s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

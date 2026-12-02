@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "muninn"
+version = "0.1.0"
+description = "Meeting recording -> diarized transcript -> summary, fully on-prem"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "httpx>=0.27",
+    "python-multipart>=0.0.9",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "argon2-cffi>=23.1",
+]
+
+[project.optional-dependencies]
+# Diarization backend: CPU torch + VAD/speaker embeddings. Baked into the Docker image.
+diar = [
+    "torch>=2.4",
+    "torchaudio>=2.4",
+    "speechbrain>=1.0",
+    "silero-vad>=6.0",
+]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+muninn = "muninn.cli:web"
+muninn-worker = "muninn.cli:worker"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+muninn = ["static/*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "RET", "RUF"]
+# RUF001-003: этот проект по-русски — кириллица в строках и комментариях намеренная.
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["ANN"]
+# FastAPI требует File(...)/Body(...) в сигнатурах эндпоинтов.
+"src/muninn/app.py" = ["B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
